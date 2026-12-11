@@ -1,0 +1,453 @@
+<title>Travel Track — Découvre la France autrement</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Explore des lieux, découvre leurs histoires et relève des quêtes avec Travel Track. Lancement le 18 décembre 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;display=swap">
+<style>
+/* Concept : page de lancement en une colonne. Une accroche, trois anecdotes lisibles sans compte, un bloc discret pour être prévenu du lancement. */
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --sunken: #F6F2F0;
+  --tint: #FFF1EB;
+  --border: #EFE7E3;
+  --ink: #1C1A19;
+  --ink-soft: #4A4341;
+  --muted: #6B6461;
+  --accent: #E2552A;
+  --accent-text: #C2410C;
+  --on-accent: #FFFFFF;
+  --shadow: 0 8px 24px rgba(74, 67, 65, 0.10);
+  --shadow-cta: 0 12px 28px rgba(226, 85, 42, 0.28);
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1C1A19; --surface: #262322; --sunken: #2E2A28; --tint: #2A211E; --border: #3A3532;
+    --ink: #F6F2F0; --ink-soft: #D9D1CD; --muted: #B3A9A4; --accent: #E2552A; --accent-text: #FF9A78;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35); --shadow-cta: 0 12px 28px rgba(226, 85, 42, 0.30);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1C1A19; --surface: #262322; --sunken: #2E2A28; --tint: #2A211E; --border: #3A3532;
+  --ink: #F6F2F0; --ink-soft: #D9D1CD; --muted: #B3A9A4; --accent: #E2552A; --accent-text: #FF9A78;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35); --shadow-cta: 0 12px 28px rgba(226, 85, 42, 0.30);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 17px; line-height: 1.55; font-weight: 500;
+}
+a { color: var(--accent-text); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* En-tête et accroche */
+.hero {
+  background: var(--tint);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+  padding-bottom: 56px;
+}
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -0.4px; }
+.launch-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+  background: var(--surface); border: 1.5px solid var(--border); font-weight: 700; font-size: 14px;
+}
+.hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; padding-top: 48px; }
+.hero-text { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.hero h1 { font-size: clamp(34px, 6.5vw, 60px); line-height: 1.08; font-weight: 800; letter-spacing: -1.2px; }
+.hero h1 span { color: var(--accent-text); }
+.lead { font-size: 19px; color: var(--ink-soft); max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 28px;
+  border-radius: 18px; font-family: var(--font); font-size: 19px; font-weight: 700; line-height: 1;
+  text-decoration: none; cursor: pointer; border: 0;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-cta); }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border); }
+.hero-art { flex: 1 1 260px; min-width: 0; max-width: 420px; }
+.hero-art svg { width: 100%; height: auto; display: block; }
+
+/* Anecdotes */
+section { padding-block: 64px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
+.sec-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; max-width: 40em; }
+.sec-head h2 { font-size: clamp(26px, 4.5vw, 38px); line-height: 1.15; font-weight: 800; letter-spacing: -0.6px; }
+.sec-head p { color: var(--ink-soft); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.card {
+  display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 28px 24px 24px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 24px; box-shadow: var(--shadow);
+}
+.tag {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+  border-radius: 10px; font-size: 13px; font-weight: 700; background: var(--sunken); color: var(--ink);
+}
+.tag.arch { background: var(--tint); color: var(--accent-text); }
+.tag svg { flex-shrink: 0; }
+.year { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -1.5px; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.card h3 { font-size: 21px; line-height: 1.25; font-weight: 800; letter-spacing: -0.3px; }
+.card p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+.meta { margin-top: auto; padding-top: 14px; border-top: 1.5px solid var(--border); display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.meta .place { display: flex; align-items: center; gap: 8px; }
+.meta a { font-weight: 600; }
+
+/* Fonctionnement */
+.steps-band { background: var(--sunken); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+.steps li { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--surface); border-radius: 24px; min-width: 0; }
+.steps h3 { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.steps p { font-size: 15px; color: var(--ink-soft); }
+.step-icon { width: 48px; height: 48px; border-radius: 16px; background: var(--tint); display: grid; place-items: center; }
+
+/* Être prévenu */
+.notify { display: flex; flex-direction: column; gap: 16px; padding: 32px 24px; border-radius: 28px; background: var(--tint); max-width: 720px; }
+.notify h2 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; font-weight: 800; letter-spacing: -0.5px; }
+.notify p { color: var(--ink-soft); }
+.notify .fine { font-size: 13px; color: var(--muted); }
+
+footer { padding-block: 32px 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+/* V2 — Quêtes et inscription */
+.quest-intro { max-width: 42em; }
+.quest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; }
+.quest-card { overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1.5px solid var(--border); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+.quest-visual { min-height: 132px; border-radius: 18px; padding: 18px; display: flex; align-items: flex-end; justify-content: space-between; background: var(--tint); }
+.quest-visual.dark { background: #1C1A19; color: #FFFFFF; }
+.quest-visual.orange { background: var(--accent); color: #FFFFFF; }
+.quest-symbol { font-size: 42px; line-height: 1; }
+.quest-xp { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: var(--sunken); color: var(--accent-text); font-size: 13px; font-weight: 800; }
+.quest-card h3 { font-size: 20px; line-height: 1.25; font-weight: 800; }
+.quest-card p { color: var(--ink-soft); font-size: 15px; }
+.experience-band { background: var(--sunken); }
+.experience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+.experience-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1.5px solid var(--border); border-radius: 24px; background: var(--surface); }
+.experience-card .symbol { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: var(--tint); font-size: 24px; }
+.notify-form { display: flex; flex-direction: column; gap: 12px; max-width: 520px; }
+.notify-form input[type="email"] { width: 100%; min-height: 54px; padding: 0 16px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+.notify-form input[type="email"]:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+.consent-row { display: flex; align-items: flex-start; gap: 10px; color: var(--ink-soft); font-size: 13px; }
+.consent-row input { margin-top: 4px; accent-color: var(--accent); }
+.notify-form .btn { align-self: flex-start; }
+.form-status { min-height: 1.5em; font-size: 14px; font-weight: 700; }
+.form-status.error { color: #B42318; }
+.form-status.success { color: #167647; }
+.notify .fine { max-width: 58em; }
+@media (max-width: 560px) {
+  .hero { padding-bottom: 40px; }
+  .hero-grid { padding-top: 34px; }
+  .btn { width: 100%; }
+  .notify-form .btn { align-self: stretch; }
+  .notify { padding: 26px 20px; }
+}
+
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#E2552A"/><path d="M10 35 C18 28 22 32 28 23 S35 15 38 12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.5 5"/><circle cx="10" cy="35" r="3.2" fill="#FFFFFF"/><circle cx="38" cy="12" r="3.6" fill="#FFFFFF"/></svg>
+        <span>Travel Track</span>
+      </div>
+      <div class="launch-pill"><span>Lancement le 18 décembre</span><span id="countdown" hidden></span></div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1>Découvre la France <span>autrement.</span></h1>
+        <p class="lead">Explore des lieux près de toi, découvre leurs histoires et relève des quêtes sur le terrain. Travel Track arrive le 18 décembre 2026 : l'aventure commence ici.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#experiences">Découvrir le concept
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" id="notify-link" href="#prevenir">Être prévenu du lancement</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="260" height="250" rx="28" fill="#E2552A"/>
+          <rect x="280" y="0" width="140" height="130" rx="28" fill="#1C1A19"/>
+          <rect x="280" y="150" width="96" height="100" rx="24" fill="#C8461A"/>
+          <rect x="0" y="270" width="260" height="60" rx="28" fill="#FFE2D4"/>
+          <path d="M40 200 C 80 150 120 170 150 120 S 230 70 300 60" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.5 14"/>
+          <circle cx="40" cy="200" r="11" fill="#FFFFFF"/>
+          <circle cx="150" cy="120" r="11" fill="#FFFFFF"/>
+          <circle cx="350" cy="65" r="14" fill="#E2552A"/>
+          <circle cx="350" cy="65" r="6" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="experiences" class="experience-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Deux façons d'explorer</span>
+        <h2>Lis, explore, relève des défis</h2>
+        <p>Travel Track mêle découverte culturelle et exploration ludique : tu peux apprendre l'histoire d'un lieu, puis partir à sa découverte.</p>
+      </div>
+      <div class="experience-grid">
+        <article class="experience-card">
+          <span class="symbol" aria-hidden="true">📖</span>
+          <span class="eyebrow">Découvrir</span>
+          <h3>Les histoires derrière les lieux</h3>
+          <p>Architecture, gastronomie et culture : des anecdotes courtes et sourcées pour regarder ton environnement autrement.</p>
+          <a href="#anecdotes">Lire les anecdotes</a>
+        </article>
+        <article class="experience-card">
+          <span class="symbol" aria-hidden="true">🧭</span>
+          <span class="eyebrow">Explorer</span>
+          <h3>Des quêtes à réaliser sur le terrain</h3>
+          <p>Pars à la découverte des lieux, valide tes visites et gagne de l'XP pour faire progresser ton passeport d'explorateur.</p>
+          <a href="#quetes">Voir le principe des quêtes</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="anecdotes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Trois anecdotes pour commencer</span>
+        <h2>Lis-les en entier, sans créer de compte</h2>
+        <p>Une par thème. Chaque fait est sourcé, avec un lien vers la source.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="tag arch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6"/></svg>
+            Architecture
+          </span>
+          <div class="year">1889</div>
+          <h3>La tour Eiffel n'avait un permis que pour 20 ans</h3>
+          <p>Gustave Eiffel n'avait l'autorisation d'occuper le terrain que pour vingt ans. Au 1er janvier 1910, la tour devait revenir à la Ville de Paris, qui pouvait la démonter. Elle a été sauvée par la radio : dès 1898, des liaisons en morse partent de son sommet, et en 1909 une station permanente s'installe à son pied. L'armée y voit un atout stratégique et la concession est prolongée de 70 ans.</p>
+          <div class="meta">
+            <span class="place"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Paris · Champ-de-Mars</span>
+            <a href="https://www.toureiffel.paris/en/news/130-years/how-did-radio-save-tower" target="_blank" rel="noopener">Source : site officiel de la tour Eiffel</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a3 3 0 0 0 6 0V3M9 3v18M17 21V3c-2.5 1.5-3.5 4-3.5 7.5H17"/></svg>
+            Gastronomie
+          </span>
+          <div class="year">1850s</div>
+          <h3>Le bouillon, l'idée parisienne du repas rapide et pas cher</h3>
+          <p>Dans les années 1850, le boucher Duval relance à Paris l'idée du bouillon : un restaurant qui sert une cuisine correcte, vite et à petit prix. Le concept a traversé les époques. Le Bouillon Chartier ouvre en 1906, puis une nouvelle génération arrive avec le Bouillon Pigalle en 2017 et le Bouillon République en 2021.</p>
+          <div class="meta">
+            <span class="place"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Paris · Pigalle, République, Chartier</span>
+            <a href="https://en.wikipedia.org/wiki/Bouillon_(restaurant)" target="_blank" rel="noopener">Source : Wikipédia, « Bouillon (restaurant) »</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            Références culturelles
+          </span>
+          <div class="year">1935</div>
+          <h3>Pourquoi Édith Piaf s'appelle-t-elle « Piaf » ?</h3>
+          <p>« Piaf » est un mot d'argot pour dire moineau. En 1935, le patron de cabaret Louis Leplée engage la jeune Édith Gassion au Gerny's, à Paris, et la présente sous le nom de « la Môme Piaf », la gamine moineau. Le surnom ne l'a plus quittée.</p>
+          <div class="meta">
+            <span class="place"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Paris · Cabaret Le Gerny's</span>
+            <a href="https://en.wikipedia.org/wiki/Louis_Lepl%C3%A9e" target="_blank" rel="noopener">Source : Wikipédia, « Louis Leplée »</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="quetes">
+    <div class="wrap">
+      <div class="sec-head quest-intro">
+        <span class="eyebrow">L'exploration commence ici</span>
+        <h2>Et si tu passais de la découverte à l'action ?</h2>
+        <p>Ne te contente pas de lire : va sur place, explore les environs et valide tes visites. Chaque étape te rapproche de ton objectif d'explorateur.</p>
+      </div>
+      <div class="quest-grid">
+        <article class="quest-card">
+          <div class="quest-visual">
+            <span class="quest-symbol" aria-hidden="true">📍</span>
+            <span class="quest-xp">Lieux à découvrir</span>
+          </div>
+          <h3>Repère un lieu autour de toi</h3>
+          <p>Parcours la carte et choisis un lieu qui t'intrigue. Une nouvelle découverte peut se trouver à quelques pas.</p>
+        </article>
+        <article class="quest-card">
+          <div class="quest-visual dark">
+            <span class="quest-symbol" aria-hidden="true">🗺️</span>
+            <span class="quest-xp">Exploration</span>
+          </div>
+          <h3>Pars explorer sur le terrain</h3>
+          <p>Rends-toi sur place et découvre le lieu dans son environnement réel, au-delà de ton écran.</p>
+        </article>
+        <article class="quest-card">
+          <div class="quest-visual orange">
+            <span class="quest-symbol" aria-hidden="true">🏆</span>
+            <span class="quest-xp">XP & passeport</span>
+          </div>
+          <h3>Valide ta visite et progresse</h3>
+          <p>Une fois sur place, valide ton étape et gagne de l'XP pour compléter ton passeport d'explorateur.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">L'app</span>
+        <h2>De la curiosité à l’exploration</h2>
+        <p>Dès le 18 décembre 2026, découvre les lieux depuis ton téléphone, directement dans ton navigateur. Rien à installer.</p>
+      </div>
+      <ul class="steps">
+        <li>
+          <span class="step-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <h3>Trouve un lieu près de toi</h3>
+          <p>La carte te montre les lieux racontés autour de ta position.</p>
+        </li>
+        <li>
+          <span class="step-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
+          <h3>Découvre son histoire</h3>
+          <p>Une anecdote courte et sourcée sur l’architecture, la cuisine ou la culture du lieu.</p>
+        </li>
+        <li>
+          <span class="step-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <h3>Valide ta visite</h3>
+          <p>Une fois sur place, valide l'étape et gagne de l'XP pour ton passeport d'explorateur.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section id="prevenir-section">
+    <div class="wrap">
+      <div class="notify" id="prevenir">
+        <span class="eyebrow">Lancement le 18 décembre 2026</span>
+        <h2>Sois prévenu dès que Travel Track ouvre</h2>
+        <p>Laisse ton adresse email pour recevoir l'annonce du lancement. Un message pour te prévenir, et c'est tout.</p>
+        <form class="notify-form" id="notify-form" novalidate>
+          <label for="notify-email"><strong>Ton adresse email</strong></label>
+          <input id="notify-email" name="email" type="email" autocomplete="email" placeholder="exemple@email.com" required>
+          <label class="consent-row" for="notify-consent">
+            <input id="notify-consent" name="consent" type="checkbox" required>
+            <span>J'accepte de recevoir par email l'annonce du lancement de Travel Track. Je pourrai me désinscrire à tout moment.</span>
+          </label>
+          <button class="btn btn-primary" type="submit">Je veux être prévenu</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="fine">Ton adresse sera utilisée uniquement pour gérer ton inscription et t'envoyer les communications annoncées. Elle ne doit être transmise qu'après ton consentement. Le formulaire doit être relié à un service d'inscription (par exemple Brevo) avant sa mise en ligne.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Travel Track · projet en construction</span>
+    <span>Lancement de l'app : 18 décembre 2026</span>
+  </div>
+</footer>
+
+<script>
+/*
+  CONFIGURATION AVANT PUBLICATION
+  1. Déployer un endpoint serveur (ex. /api/subscribe) qui valide le consentement
+     et ajoute l'adresse à ta liste Brevo via son API.
+  2. Renseigner SUBSCRIBE_ENDPOINT ci-dessous.
+  3. Ne jamais placer une clé API Brevo dans ce fichier HTML : elle doit rester côté serveur.
+*/
+const SUBSCRIBE_ENDPOINT = ""; // Exemple : "https://ton-domaine.fr/api/subscribe"
+
+(function () {
+  const form = document.getElementById("notify-form");
+  const emailInput = document.getElementById("notify-email");
+  const consentInput = document.getElementById("notify-consent");
+  const status = document.getElementById("form-status");
+  if (!form) return;
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    status.className = "form-status";
+    status.textContent = "";
+
+    const email = emailInput.value.trim();
+    if (!emailInput.checkValidity()) {
+      emailInput.reportValidity();
+      return;
+    }
+    if (!consentInput.checked) {
+      status.classList.add("error");
+      status.textContent = "Merci de cocher la case de consentement pour continuer.";
+      consentInput.focus();
+      return;
+    }
+    if (!SUBSCRIBE_ENDPOINT) {
+      status.classList.add("error");
+      status.textContent = "Le formulaire est prêt, mais son service d'inscription doit encore être connecté avant la publication.";
+      return;
+    }
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = "Inscription en cours…";
+    try {
+      const response = await fetch(SUBSCRIBE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, consent: true, source: "landing-page-travel-track" })
+      });
+      if (!response.ok) throw new Error("Subscription failed");
+      form.reset();
+      status.classList.add("success");
+      status.textContent = "Merci ! Ton inscription est bien prise en compte.";
+    } catch (error) {
+      status.classList.add("error");
+      status.textContent = "L'inscription n'a pas pu être enregistrée. Réessaie dans un instant.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Je veux être prévenu";
+    }
+  });
+
+  // Countdown to launch date.
+  try {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const days = Math.ceil((new Date(2026, 11, 18) - now) / 86400000);
+    const pill = document.querySelector(".launch-pill");
+    if (days > 0 && pill) {
+      const countdown = document.createElement("span");
+      countdown.textContent = "· J-" + days;
+      pill.appendChild(countdown);
+    }
+  } catch (error) {}
+})();
+</script>
